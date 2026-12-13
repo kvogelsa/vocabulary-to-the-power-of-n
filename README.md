@@ -1,3 +1,6 @@
+**ACHTUNG**
+**App wird noch entwickelt und ist weit entfernt von Marktreife. Sei vorsichtig!**
+
 # Vokabel
 
 Vokabeltrainer als Web-App (PWA) für iPhone und Android. Läuft komplett im Browser, ohne eigenen Server.
