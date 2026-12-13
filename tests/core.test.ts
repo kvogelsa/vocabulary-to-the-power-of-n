@@ -82,6 +82,15 @@ describe("gekoppelte Abfrage", () => {
     assert.equal(s.length, 2);
     assert.equal(buildSession(cards, settings({ toNative: false, fromNative: false }), { newBudget: 0 }).length, 0);
   });
+
+  it("Tageslimit zählt mitgekoppelte Karten, ohne eine Gruppe zu zerreißen", () => {
+    const many = Array.from({ length: 40 }, (_, i) => cardsForConcept({ ...dog, id: `c${i}` }, langs)).flat();
+    const coupled = settings({ toNative: true, fromNative: false });
+    const s = buildSession(many, coupled, { newBudget: 20 });
+    assert.ok(s.length >= 20 && s.length < 20 + langs.length, `${s.length} Karten`);
+    // Nach dem Lernen der Sitzung ist das Limit verbraucht.
+    assert.equal(buildSession(many, coupled, { newBudget: 20 - s.length }).length, 0);
+  });
 });
 
 describe("Vokabeln", () => {
@@ -172,6 +181,18 @@ describe("Datenbank", () => {
     assert.equal(await db.cards.count(), 6);
     await db.deleteConcept("c1");
     assert.equal(await db.cards.count(), 0);
+  });
+
+  it("entfernt Karten, wenn der Eintrag einer Sprache gelöscht wird", async () => {
+    const db = new VokabelDB("test-orphans");
+    await db.saveConcepts([dog, { ...dog, id: "c2" }], langs);
+    const { fr: _, ...entries } = dog.entries;
+    await db.saveConcepts([{ ...dog, entries }], langs);
+    assert.equal(await db.cards.where("conceptId").equals("c1").count(), 4);
+    assert.equal(await db.cards.where("conceptId").equals("c2").count(), 6);
+    // Eine nur abgewählte Sprache behält ihren Lernstand.
+    await db.saveConcepts([{ ...dog, entries }], ["la"]);
+    assert.equal(await db.cards.where("conceptId").equals("c1").count(), 4);
   });
 
   it("Tageslimit zählt", async () => {

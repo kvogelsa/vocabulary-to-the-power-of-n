@@ -10,6 +10,8 @@ export interface SessionOptions {
 /**
  * Baut die Lernreihenfolge.
  * 1. Fällige, schon gelernte Karten (älteste zuerst), dann neue Karten bis zum Tageslimit.
+ *    Das Limit zählt jede neue Karte, auch mitgekoppelte. Eine Gruppe wird nicht zerrissen,
+ *    deshalb kann die letzte das Limit um wenige Karten überschreiten.
  * 2. Ist für die Richtung "gekoppelt" eingestellt, werden direkt nach einer Karte die
  *    Geschwisterkarten (gleiches Konzept, gleiche Richtung, andere Sprachen) eingereiht,
  *    auch wenn sie noch nicht fällig sind.
@@ -32,8 +34,10 @@ export function buildSession(allCards: Card[], settings: Settings, opts: Session
 
   const seen = new Set<string>();
   const out: Card[] = [];
+  let used = 0;
   const push = (c: Card) => {
     if (!seen.has(c.id)) {
+      if (isNew(c)) used++;
       seen.add(c.id);
       out.push(c);
     }
@@ -49,11 +53,9 @@ export function buildSession(allCards: Card[], settings: Settings, opts: Session
   };
 
   reviews.forEach(withSiblings);
-  let used = 0;
   for (const c of fresh) {
     if (seen.has(c.id)) continue;
     if (used >= budget) break;
-    used++;
     withSiblings(c);
   }
   return out;

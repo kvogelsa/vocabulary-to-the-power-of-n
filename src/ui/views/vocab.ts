@@ -63,6 +63,7 @@ function row(ctx: Ctx, c: Concept, refresh: () => void): HTMLElement {
   };
 
   const showEdit = () => {
+    const error = h("div");
     const fields = langs.map((l) => {
       const e = c.entries[l];
       const text = h("input", { type: "text", value: e?.text ?? "", placeholder: langName(l) });
@@ -72,8 +73,11 @@ function row(ctx: Ctx, c: Concept, refresh: () => void): HTMLElement {
     });
     box.replaceChildren(
       ...fields.map((f) => h("div", { class: "edit" }, h("span", { class: "tagchip" }, langName(f.l)), f.text, f.l === NATIVE ? null : f.grammar, f.l === NATIVE ? null : f.example)),
+      error,
       h("div", { class: "row" },
         h("button", { class: "primary", onClick: async () => {
+          if (fields.some((f) => f.l === NATIVE && !f.text.value.trim()))
+            return void error.replaceChildren(notice("Die deutsche Bedeutung darf nicht leer sein.", "error"));
           for (const f of fields) {
             const t = f.text.value.trim();
             if (!t) { delete c.entries[f.l]; continue; }

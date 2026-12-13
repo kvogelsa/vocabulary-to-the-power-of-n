@@ -60,10 +60,19 @@ export class VokabelDB extends Dexie {
     await this.setMeta("daily", { day: dayKey(now), done: done + 1 });
   }
 
-  /** Speichert Konzepte und legt fehlende Karten an (bestehende bleiben unverändert). */
+  /**
+   * Speichert Konzepte, legt fehlende Karten an (bestehende bleiben unverändert)
+   * und löscht Karten zu Sprachen, deren Eintrag entfernt wurde.
+   */
   async saveConcepts(concepts: Concept[], languages: Lang[]) {
     await this.transaction("rw", this.concepts, this.cards, async () => {
       await this.concepts.bulkPut(concepts);
+      const byId = new Map(concepts.map((c) => [c.id, c]));
+      await this.cards
+        .where("conceptId")
+        .anyOf([...byId.keys()])
+        .filter((card) => !byId.get(card.conceptId)!.entries[card.lang])
+        .delete();
       const wanted = concepts.flatMap((c) => cardsForConcept(c, languages));
       const have = await this.cards.bulkGet(wanted.map((c) => c.id));
       await this.cards.bulkPut(wanted.filter((_, i) => !have[i]));
