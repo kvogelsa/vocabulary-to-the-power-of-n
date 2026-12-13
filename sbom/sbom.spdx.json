@@ -1,0 +1,102 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "vokabel@0.1.0",
+  "documentNamespace": "http://spdx.org/spdxdocs/vokabel-0.1.0-c3f5aee2-2652-48f2-bfe8-a811de732db7",
+  "creationInfo": {
+    "created": "2026-11-21T12:54:25.768Z",
+    "creators": [
+      "Tool: npm/cli-10.9.7"
+    ]
+  },
+  "documentDescribes": [
+    "SPDXRef-Package-vokabel-0.1.0"
+  ],
+  "packages": [
+    {
+      "name": "vokabel",
+      "SPDXID": "SPDXRef-Package-vokabel-0.1.0",
+      "versionInfo": "0.1.0",
+      "packageFileName": "",
+      "description": "Vokabeltrainer als PWA: mehrere Sprachen gleichzeitig, Anki-Prinzip, Foto-Import und KI-Auswertung mit eigenem Schlüssel",
+      "primaryPackagePurpose": "LIBRARY",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "homepage": "NOASSERTION",
+      "licenseDeclared": "AGPL-3.0-or-later",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/vokabel@0.1.0"
+        }
+      ]
+    },
+    {
+      "name": "dexie",
+      "SPDXID": "SPDXRef-Package-dexie-4.4.7",
+      "versionInfo": "4.4.7",
+      "packageFileName": "node_modules/dexie",
+      "description": "A Minimalistic Wrapper for IndexedDB",
+      "downloadLocation": "https://registry.npmjs.org/dexie/-/dexie-4.4.7.tgz",
+      "filesAnalyzed": false,
+      "homepage": "https://dexie.org",
+      "licenseDeclared": "Apache-2.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/dexie@4.4.7"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "c1e9858829770d30a77f3caa7a95135f5ba06d86e44ebc3768464e1bb62300e5281100798393eb132c0fce4e49a5b5ff4b1a90f48be3529c420c8123a0e5847c"
+        }
+      ]
+    },
+    {
+      "name": "ts-fsrs",
+      "SPDXID": "SPDXRef-Package-ts-fsrs-5.4.2",
+      "versionInfo": "5.4.2",
+      "packageFileName": "node_modules/ts-fsrs",
+      "description": "ts-fsrs is a versatile package written in TypeScript that supports ES modules, CommonJS, and UMD. It implements the Free Spaced Repetition Scheduler (FSRS) algorithm, enabling developers to integrate FSRS into their flashcard applications to enhance the user learning experience.",
+      "downloadLocation": "https://registry.npmjs.org/ts-fsrs/-/ts-fsrs-5.4.2.tgz",
+      "filesAnalyzed": false,
+      "homepage": "https://github.com/open-spaced-repetition/ts-fsrs#readme",
+      "licenseDeclared": "MIT",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:npm/ts-fsrs@5.4.2"
+        }
+      ],
+      "checksums": [
+        {
+          "algorithm": "SHA512",
+          "checksumValue": "cf8aa8a78a734dcc93cee279eba77d11a5ffe1b659ce161f79a3c899f56bfb17184fae5ce680601438a3521084fc3f82efc79aa251c884a459d38fd1c05fafda"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relatedSpdxElement": "SPDXRef-Package-vokabel-0.1.0",
+      "relationshipType": "DESCRIBES"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-dexie-4.4.7",
+      "relatedSpdxElement": "SPDXRef-Package-vokabel-0.1.0",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ts-fsrs-5.4.2",
+      "relatedSpdxElement": "SPDXRef-Package-vokabel-0.1.0",
+      "relationshipType": "DEPENDENCY_OF"
+    }
+  ]
+}

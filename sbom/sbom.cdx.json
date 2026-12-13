@@ -1,0 +1,162 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:5f25ae0e-4734-4443-8070-5abc940722a6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-21T12:54:25.367Z",
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "tools": [
+      {
+        "vendor": "npm",
+        "name": "cli",
+        "version": "10.9.7"
+      }
+    ],
+    "component": {
+      "bom-ref": "vokabel@0.1.0",
+      "type": "library",
+      "name": "vokabel",
+      "version": "0.1.0",
+      "scope": "required",
+      "description": "Vokabeltrainer als PWA: mehrere Sprachen gleichzeitig, Anki-Prinzip, Foto-Import und KI-Auswertung mit eigenem Schlüssel",
+      "purl": "pkg:npm/vokabel@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": ""
+        },
+        {
+          "name": "cdx:npm:package:private",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [],
+      "licenses": [
+        {
+          "license": {
+            "id": "AGPL-3.0-or-later"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "dexie@4.4.7",
+      "type": "library",
+      "name": "dexie",
+      "version": "4.4.7",
+      "scope": "required",
+      "author": "David Fahlander",
+      "description": "A Minimalistic Wrapper for IndexedDB",
+      "purl": "pkg:npm/dexie@4.4.7",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/dexie"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/dexie/-/dexie-4.4.7.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/dexie/Dexie.js.git"
+        },
+        {
+          "type": "website",
+          "url": "https://dexie.org"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/dexie/Dexie.js/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "c1e9858829770d30a77f3caa7a95135f5ba06d86e44ebc3768464e1bb62300e5281100798393eb132c0fce4e49a5b5ff4b1a90f48be3529c420c8123a0e5847c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "bom-ref": "ts-fsrs@5.4.2",
+      "type": "library",
+      "name": "ts-fsrs",
+      "version": "5.4.2",
+      "scope": "required",
+      "author": "ishiko",
+      "description": "ts-fsrs is a versatile package written in TypeScript that supports ES modules, CommonJS, and UMD. It implements the Free Spaced Repetition Scheduler (FSRS) algorithm, enabling developers to integrate FSRS into their flashcard applications to enhance the user learning experience.",
+      "purl": "pkg:npm/ts-fsrs@5.4.2",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/ts-fsrs"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/ts-fsrs/-/ts-fsrs-5.4.2.tgz"
+        },
+        {
+          "type": "vcs",
+          "url": "git+https://github.com/open-spaced-repetition/ts-fsrs.git"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/open-spaced-repetition/ts-fsrs#readme"
+        },
+        {
+          "type": "issue-tracker",
+          "url": "https://github.com/open-spaced-repetition/ts-fsrs/issues"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "cf8aa8a78a734dcc93cee279eba77d11a5ffe1b659ce161f79a3c899f56bfb17184fae5ce680601438a3521084fc3f82efc79aa251c884a459d38fd1c05fafda"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "vokabel@0.1.0",
+      "dependsOn": [
+        "dexie@4.4.7",
+        "ts-fsrs@5.4.2"
+      ]
+    },
+    {
+      "ref": "dexie@4.4.7",
+      "dependsOn": []
+    },
+    {
+      "ref": "ts-fsrs@5.4.2",
+      "dependsOn": []
+    }
+  ]
+}
